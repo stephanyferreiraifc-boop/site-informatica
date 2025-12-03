@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trabalho de Web</title>
+
+  <!-- Importando a fonte Luckiest Guy do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Link para o arquivo CSS externo -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <nav class="menu">
+  <ul>
+   <li><a href="index.html">Voltar para Visão Geral</a></li>
+    <li><a href="pagina_secundaria.html">Página Atual</a></li>
+    <li><a href="multimidia.html">Multimídia e fontes</a></li>
+  </ul>
+</nav>
+
+  <div class="container">
+    <!-- SEÇÃO 1: EDUCAÇÃO -->
+ <h1 class="titulo-aplicacoes">Tecnologia e Suas Aplicações</h1>
+<p class="subtitulo-aplicacoes">Como a tecnologia transforma a Educação, o Trabalho e a Saúde.</p>
+
+<h1 class="subtitulo-secao">Tecnologia na Educação</h1>
+
+  <p>
+    A tecnologia tem transformado a forma como aprendemos. Recursos digitais, plataformas online 
+    e ferramentas interativas tornam o estudo mais dinâmico e acessível. Em muitas escolas, 
+    a informática já faz parte do cotidiano dos alunos, ajudando no desenvolvimento de habilidades 
+    importantes para o futuro.
+  </p>
+
+  <h2>Nas Escolas</h2>
+
+  <p>
+    O uso de computadores, tablets, ambientes virtuais e até mesmo realidade aumentada permite 
+    novas experiências de aprendizagem. Esses recursos tornam as aulas mais envolventes, facilitam 
+    a compreensão de conteúdos e ampliam as possibilidades de estudo dentro e fora da sala de aula.
+  </p>
+
+ <div class="carousel">
+  <div class="slides">
+    <img src="edu1.jpg" alt="Educação 1">
+    <img src="edu2.jpg" alt="Educação 2">
+    <img src="edu3.jpg" alt="Educação 3">
+  </div>
+  <button class="prev">‹</button>
+  <button class="next">›</button>
+
+ <div class="indicadores">
+  <span data-slide="0" class="ativo"></span>
+  <span data-slide="1"></span>
+ <span data-slide="2"></span>
+  </div>
+</div>
+
+    <!-- SEÇÃO 2: TRABALHO -->
+  <h1>Tecnologia no Ambiente de Trabalho</h1>
+
+  <p>
+    A presença da informática nas empresas tem mudado a forma como as atividades são realizadas. 
+    Softwares, sistemas automatizados e plataformas inteligentes ajudam a aumentar a produtividade, 
+    reduzir erros e facilitar a comunicação entre equipes.
+  </p>
+
+  <h2>Transformações no Mercado de Trabalho</h2>
+
+  <p>
+    Hoje, muitos setores utilizam inteligência artificial, realidade aumentada e análise de dados para 
+    otimizar processos e criar novas oportunidades profissionais. Essas ferramentas tornam o ambiente 
+    mais eficiente e contribuem para decisões mais rápidas e precisas.
+  </p>
+
+  <div class="grid-trabalho">
+  <img src="trabalho1.jpg" alt="Tecnologia nas empresas">
+  <img src="trabalho2.jpg" alt="Automação e indústria digital">
+</div>
+
+   <!-- SEÇÃO 3: SAÚDE -->
+  <h1>Tecnologia na Área da Saúde</h1>
+
+  <p>
+    A informática tem um papel fundamental no avanço da medicina moderna. Equipamentos digitais, 
+    sistemas de monitoramento e plataformas integradas permitem diagnósticos mais rápidos e 
+    tratamentos mais eficientes, além de facilitar o acompanhamento de pacientes.
+  </p>
+
+  <h2>Gestão Hospitalar e Inovações</h2>
+
+  <p>
+    Hospitais e clínicas utilizam ferramentas tecnológicas para organizar prontuários, agilizar 
+    atendimentos e melhorar a comunicação entre profissionais da saúde. Além disso, técnicas como 
+    realidade virtual, inteligência artificial e análise de imagens ajudam médicos a planejar 
+    cirurgias e identificar doenças com mais precisão.
+  </p>
+
+<div class="saude-galeria">
+
+  <img src="saude_grande.jpg" class="saude-grande" alt="Tecnologia na medicina">
+
+  <div class="saude-menores">
+    <img src="saude_menor1.jpg" alt="Inovação em procedimentos médicos">
+    <img src="saude_menor2.jpg" alt="Diagnóstico por análise digital">
+  </div>
+
+</div>
+</div>
+
+   <!-- Botão para voltar à página inicial -->
+    <button onclick="window.location.href='index.html';">Voltar para a Página Inicial</button>
+
+<footer class="rodape">
+  <p>Desenvolvido para o Trabalho de Web • 2025</p>
+</footer>
+
+<script>
+const slides = document.querySelector('.slides');
+const prev = document.querySelector('.prev');
+const next = document.querySelector('.next');
+const indicadores = document.querySelectorAll('.indicadores span');
+
+let index = 0;
+
+function updateIndicators() {
+  indicadores.forEach((dot, i) => {
+    dot.classList.toggle("ativo", i === index);
+  });
+}
+
+function showSlide(i) {
+  const total = slides.children.length;
+  index = (i + total) % total;
+  slides.style.transform = `translateX(${-index * 100}%)`;
+  updateIndicators();
+}
+
+prev.addEventListener('click', () => showSlide(index - 1));
+next.addEventListener('click', () => showSlide(index + 1));
+
+indicadores.forEach(dot => {
+  dot.addEventListener("click", () => {
+    showSlide(Number(dot.dataset.slide));
+  });
+});
+</script>
+
+</body>
+</html>
